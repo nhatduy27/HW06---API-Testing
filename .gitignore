@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Build & temp report artifacts
+eshop-sut/reports/temp_merged.md
+*.log
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Newman & local test runtime leftovers (keep final reports explicitly)
+*.sqlite-journal
