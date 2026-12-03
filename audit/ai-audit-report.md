@@ -14,7 +14,43 @@
 
 | Mã phiên | Thời gian | Công cụ AI | Mục đích / API | Kỹ thuật áp dụng |
 | :--- | :--- | :--- | :--- | :--- |
+| AI-01 | 2026-12-03 20:26 +07:00 | Antigravity AI Assistant (Gemini) | API 1 (`POST /api/register`) | Phân vùng tương đương & Giá trị biên (EP/BVA) |
+| AI-02 | 2026-12-03 20:27 +07:00 | Antigravity AI Assistant (Gemini) | API 1 (`POST /api/register`) | Chuyển trạng thái & Luồng nghiệp vụ |
+| AI-03 | 2026-12-03 20:27 +07:00 | Antigravity AI Assistant (Gemini) | API 1 (`POST /api/register`) | Bảo mật (`SEC-01`–`SEC-07`) |
+| AI-04 | 2026-12-03 20:32 +07:00 | Antigravity AI Assistant (Gemini) | API 1 (`POST /api/register`) | Schema Validation |
 
 ---
 
 ## Nhật Ký Chi Tiết Từng Tương Tác
+
+### Phiên AI-01 — API 1 (`POST /api/register`): Phân vùng tương đương & Giá trị biên (EP/BVA)
+* **Name of the AI tool:** Antigravity AI Assistant (Gemini)
+* **Date and time:** 2026-12-03 20:26 +07:00
+* **Your prompt:**
+  > Dựa trên đặc tả `POST /api/register` trong `api_specification.md` (body JSON gồm `name`, `email`, `password`) và yêu cầu `FR-01` trong `README.md` (email hợp lệ, mật khẩu tối thiểu 8 ký tự gồm chữ hoa, chữ thường, số và ký tự đặc biệt `@$!%*?&`, xác nhận mật khẩu), hãy sinh 15 test cases (`TC-REG-01` đến `TC-REG-15`) áp dụng kỹ thuật Phân vùng tương đương (Equivalence Partitioning) và Phân tích giá trị biên (Boundary Value Analysis) cho từng tham số. Trình bày dạng bảng Markdown gồm: ID, Tên Test Case, Tham số/Phân vùng, Dữ liệu đầu vào, Kết quả mong đợi.
+* **The AI output (raw):**
+  > Đã sinh bảng 15 test cases `TC-REG-01` đến `TC-REG-15` lưu tại `test-cases/api1-register/01-ai-ep-bva.md` (bao gồm happy path, biên độ dài `name` 1 và 256, email thiếu `@`/TLD/rỗng/khoảng trắng, biên độ dài `password` 7 và 8, thiếu hoa/số/đặc biệt, và `confirmPassword` không khớp).
+
+### Phiên AI-02 — API 1 (`POST /api/register`): Chuyển trạng thái & Luồng nghiệp vụ
+* **Name of the AI tool:** Antigravity AI Assistant (Gemini)
+* **Date and time:** 2026-12-03 20:27 +07:00
+* **Your prompt:**
+  > Tiếp tục cho API `POST /api/register`, hãy sinh 6 test cases (`TC-REG-16` đến `TC-REG-21`) tập trung vào chuyển trạng thái tài khoản và luồng nghiệp vụ liên tiếp (chưa đăng ký -> đã đăng ký -> đăng ký trùng email -> đăng nhập sau khi đăng ký -> đăng ký thất bại không tạo tài khoản). Trình bày dạng bảng Markdown.
+* **The AI output (raw):**
+  > Đã sinh bảng 6 test cases `TC-REG-16` đến `TC-REG-21` lưu tại `test-cases/api1-register/02-ai-state-transitions.md` (bao gồm đăng ký mới, đăng ký trùng `409 Conflict`, chuỗi register->login, đăng ký fail->login fail, trùng admin email, và kịch bản xóa tài khoản qua `DELETE /api/register/:id`).
+
+### Phiên AI-03 — API 1 (`POST /api/register`): Kiểm thử Bảo mật (`SEC-01`–`SEC-07`)
+* **Name of the AI tool:** Antigravity AI Assistant (Gemini)
+* **Date and time:** 2026-12-03 20:27 +07:00
+* **Your prompt:**
+  > Dựa trên các yêu cầu bảo mật `SEC-01` đến `SEC-07` trong `README.md`, hãy sinh 10 test cases bảo mật (`TC-REG-22` đến `TC-REG-31`) cho endpoint `POST /api/register` bao gồm SQL Injection (`SEC-05`), XSS (`SEC-04`), bảo vệ mật khẩu (`SEC-01`), truy cập công khai (`SEC-02`), payload quá lớn và phương thức HTTP không hợp lệ.
+* **The AI output (raw):**
+  > Đã sinh bảng 10 test cases `TC-REG-22` đến `TC-REG-31` lưu tại `test-cases/api1-register/03-ai-security.md`.
+
+### Phiên AI-04 — API 1 (`POST /api/register`): Schema Validation
+* **Name of the AI tool:** Antigravity AI Assistant (Gemini)
+* **Date and time:** 2026-12-03 20:32 +07:00
+* **Your prompt:**
+  > Hãy sinh 7 test cases (`TC-REG-32` đến `TC-REG-38`) kiểm tra Schema Validation cho `POST /api/register`: cấu trúc JSON phản hồi thành công (`{"message": "User registered successfully", "id": 1}`), thiếu từng trường bắt buộc, body rỗng, sai kiểu dữ liệu và JSON lỗi cú pháp.
+* **The AI output (raw):**
+  > Đã sinh bảng 7 test cases `TC-REG-32` đến `TC-REG-38` lưu tại `test-cases/api1-register/04-ai-schema.md`.
