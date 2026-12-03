@@ -18,6 +18,10 @@
 | AI-02 | 2026-12-03 20:27 +07:00 | Antigravity AI Assistant (Gemini) | API 1 (`POST /api/register`) | Chuyển trạng thái & Luồng nghiệp vụ |
 | AI-03 | 2026-12-03 20:27 +07:00 | Antigravity AI Assistant (Gemini) | API 1 (`POST /api/register`) | Bảo mật (`SEC-01`–`SEC-07`) |
 | AI-04 | 2026-12-03 20:32 +07:00 | Antigravity AI Assistant (Gemini) | API 1 (`POST /api/register`) | Schema Validation |
+| AI-05 | 2026-12-03 22:26 +07:00 | Antigravity AI Assistant (Gemini) | API 2 (`POST/GET /api/cart`) | Phân vùng tương đương & Giá trị biên (EP/BVA) |
+| AI-06 | 2026-12-03 22:36 +07:00 | Antigravity AI Assistant (Gemini) | API 2 (`POST/GET /api/cart`) | Chuyển trạng thái & Luồng nghiệp vụ |
+| AI-07 | 2026-12-03 22:45 +07:00 | Antigravity AI Assistant (Gemini) | API 2 (`POST/GET /api/cart`) | Bảo mật (`SEC-01`–`SEC-07`) |
+| AI-08 | 2026-12-03 22:50 +07:00 | Antigravity AI Assistant (Gemini) | API 2 (`POST/GET /api/cart`) | Schema Validation |
 
 ---
 
@@ -54,3 +58,35 @@
   > Hãy sinh 7 test cases (`TC-REG-32` đến `TC-REG-38`) kiểm tra Schema Validation cho `POST /api/register`: cấu trúc JSON phản hồi thành công (`{"message": "User registered successfully", "id": 1}`), thiếu từng trường bắt buộc, body rỗng, sai kiểu dữ liệu và JSON lỗi cú pháp.
 * **The AI output (raw):**
   > Đã sinh bảng 7 test cases `TC-REG-32` đến `TC-REG-38` lưu tại `test-cases/api1-register/04-ai-schema.md`.
+
+### Phiên AI-05 — API 2 (`POST/GET /api/cart`): Phân vùng tương đương & Giá trị biên (EP/BVA)
+* **Name of the AI tool:** Antigravity AI Assistant (Gemini)
+* **Date and time:** 2026-12-03 22:26 +07:00
+* **Your prompt:**
+  > Dựa trên đặc tả `GET /api/cart` và `POST /api/cart` trong `api_specification.md` (body JSON gồm `id`, `name`, `price`, `quantity`; header `Authorization: Bearer <token>`) và yêu cầu `FR-07` trong `README.md`, hãy sinh 14 test cases (`TC-CART-01` đến `TC-CART-14`) theo kỹ thuật Phân vùng tương đương và Giá trị biên cho các tham số `id`, `name`, `price`, `quantity` và trạng thái giỏ hàng.
+* **The AI output (raw):**
+  > Đã sinh bảng 14 test cases `TC-CART-01` đến `TC-CART-14` lưu tại `test-cases/api2-cart/01-ai-ep-bva.md`.
+
+### Phiên AI-06 — API 2 (`POST/GET /api/cart`): Chuyển trạng thái & Luồng nghiệp vụ
+* **Name of the AI tool:** Antigravity AI Assistant (Gemini)
+* **Date and time:** 2026-12-03 22:36 +07:00
+* **Your prompt:**
+  > Tiếp tục cho API giỏ hàng (`POST /api/cart`, `GET /api/cart`), hãy sinh 8 test cases (`TC-CART-15` đến `TC-CART-22`) về chuyển trạng thái giỏ hàng: giỏ trống -> thêm sản phẩm -> thêm trùng sản phẩm cộng dồn số lượng (`FR-07`) -> checkout xóa giỏ (`FR-08`) -> chưa đăng nhập sang đã đăng nhập.
+* **The AI output (raw):**
+  > Đã sinh bảng 8 test cases `TC-CART-15` đến `TC-CART-22` lưu tại `test-cases/api2-cart/02-ai-state-transitions.md`.
+
+### Phiên AI-07 — API 2 (`POST/GET /api/cart`): Kiểm thử Bảo mật (`SEC-01`–`SEC-07`)
+* **Name of the AI tool:** Antigravity AI Assistant (Gemini)
+* **Date and time:** 2026-12-03 22:45 +07:00
+* **Your prompt:**
+  > Sinh 9 test cases bảo mật (`TC-CART-23` đến `TC-CART-31`) cho `POST /api/cart` và `GET /api/cart` bám theo `SEC-01` đến `SEC-07`: thiếu JWT, JWT sai chữ ký, thiếu tiền tố `Bearer`, SQL Injection, XSS, cô lập giỏ hàng giữa các user khác nhau.
+* **The AI output (raw):**
+  > Đã sinh bảng 9 test cases `TC-CART-23` đến `TC-CART-31` lưu tại `test-cases/api2-cart/03-ai-security.md`.
+
+### Phiên AI-08 — API 2 (`POST/GET /api/cart`): Schema Validation
+* **Name of the AI tool:** Antigravity AI Assistant (Gemini)
+* **Date and time:** 2026-12-03 22:50 +07:00
+* **Your prompt:**
+  > Sinh 7 test cases (`TC-CART-32` đến `TC-CART-38`) kiểm tra Schema Validation cho `POST /api/cart` và `GET /api/cart`: cấu trúc phản hồi JSON, thiếu các trường bắt buộc, body rỗng và sai kiểu dữ liệu.
+* **The AI output (raw):**
+  > Đã sinh bảng 7 test cases `TC-CART-32` đến `TC-CART-38` lưu tại `test-cases/api2-cart/04-ai-schema.md`.
