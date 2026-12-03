@@ -22,6 +22,10 @@
 | AI-06 | 2026-12-03 22:36 +07:00 | Antigravity AI Assistant (Gemini) | API 2 (`POST/GET /api/cart`) | Chuyển trạng thái & Luồng nghiệp vụ |
 | AI-07 | 2026-12-03 22:45 +07:00 | Antigravity AI Assistant (Gemini) | API 2 (`POST/GET /api/cart`) | Bảo mật (`SEC-01`–`SEC-07`) |
 | AI-08 | 2026-12-03 22:50 +07:00 | Antigravity AI Assistant (Gemini) | API 2 (`POST/GET /api/cart`) | Schema Validation |
+| AI-09 | 2026-12-03 22:55 +07:00 | Antigravity AI Assistant (Gemini) | API 3 (`POST/PUT/DELETE /api/categories`) | Phân vùng tương đương & Giá trị biên (EP/BVA) |
+| AI-10 | 2026-12-03 22:55 +07:00 | Antigravity AI Assistant (Gemini) | API 3 (`POST/PUT/DELETE /api/categories`) | Chuyển trạng thái & Vòng đời CRUD |
+| AI-11 | 2026-12-03 22:56 +07:00 | Antigravity AI Assistant (Gemini) | API 3 (`POST/PUT/DELETE /api/categories`) | Bảo mật (`SEC-01`–`SEC-07`) & RBAC (`FR-12`) |
+| AI-12 | 2026-12-03 23:06 +07:00 | Antigravity AI Assistant (Gemini) | API 3 (`POST/PUT/DELETE /api/categories`) | Schema Validation |
 
 ---
 
@@ -90,3 +94,35 @@
   > Sinh 7 test cases (`TC-CART-32` đến `TC-CART-38`) kiểm tra Schema Validation cho `POST /api/cart` và `GET /api/cart`: cấu trúc phản hồi JSON, thiếu các trường bắt buộc, body rỗng và sai kiểu dữ liệu.
 * **The AI output (raw):**
   > Đã sinh bảng 7 test cases `TC-CART-32` đến `TC-CART-38` lưu tại `test-cases/api2-cart/04-ai-schema.md`.
+
+### Phiên AI-09 — API 3 (`POST/PUT/DELETE /api/categories`): Phân vùng tương đương & Giá trị biên (EP/BVA)
+* **Name of the AI tool:** Antigravity AI Assistant (Gemini)
+* **Date and time:** 2026-12-03 22:55 +07:00
+* **Your prompt:**
+  > Dựa trên đặc tả `POST /api/categories`, `PUT /api/categories/:id`, `DELETE /api/categories/:id` trong `api_specification.md` (body `{"name": "Tên DM"}`) và yêu cầu `FR-14` trong `README.md`, hãy sinh 14 test cases (`TC-CAT-01` đến `TC-CAT-14`) áp dụng Phân vùng tương đương và Giá trị biên cho tham số `name` và path parameter `:id`.
+* **The AI output (raw):**
+  > Đã sinh bảng 14 test cases `TC-CAT-01` đến `TC-CAT-14` lưu tại `test-cases/api3-categories/01-ai-ep-bva.md`.
+
+### Phiên AI-10 — API 3 (`POST/PUT/DELETE /api/categories`): Chuyển trạng thái & Vòng đời CRUD
+* **Name of the AI tool:** Antigravity AI Assistant (Gemini)
+* **Date and time:** 2026-12-03 22:55 +07:00
+* **Your prompt:**
+  > Tiếp tục cho nhóm API danh mục (`POST/PUT/DELETE /api/categories`), hãy sinh 8 test cases (`TC-CAT-15` đến `TC-CAT-22`) về chuyển trạng thái vòng đời CRUD (Tạo -> Xem -> Sửa -> Xóa -> Xóa lại/Cập nhật sau xóa, cập nhật thất bại giữ nguyên trạng thái, xóa danh mục đang có sản phẩm).
+* **The AI output (raw):**
+  > Đã sinh bảng 8 test cases `TC-CAT-15` đến `TC-CAT-22` lưu tại `test-cases/api3-categories/02-ai-state-transitions.md`.
+
+### Phiên AI-11 — API 3 (`POST/PUT/DELETE /api/categories`): Kiểm thử Bảo mật (`SEC-01`–`SEC-07`) & RBAC (`FR-12`)
+* **Name of the AI tool:** Antigravity AI Assistant (Gemini)
+* **Date and time:** 2026-12-03 22:56 +07:00
+* **Your prompt:**
+  > Sinh 10 test cases bảo mật (`TC-CAT-23` đến `TC-CAT-32`) cho `POST/PUT/DELETE /api/categories` dựa trên `FR-12` và `SEC-01`–`SEC-07`: thiếu JWT, User thường gọi endpoint Admin, JWT giả mạo, SQL Injection trên `name` và `:id`, và Stored XSS.
+* **The AI output (raw):**
+  > Đã sinh bảng 10 test cases `TC-CAT-23` đến `TC-CAT-32` lưu tại `test-cases/api3-categories/03-ai-security.md`.
+
+### Phiên AI-12 — API 3 (`POST/PUT/DELETE /api/categories`): Schema Validation
+* **Name of the AI tool:** Antigravity AI Assistant (Gemini)
+* **Date and time:** 2026-12-03 23:06 +07:00
+* **Your prompt:**
+  > Sinh 7 test cases (`TC-CAT-33` đến `TC-CAT-39`) kiểm tra Schema Validation cho `POST /api/categories`, `PUT /api/categories/:id`, `DELETE /api/categories/:id`: cấu trúc JSON phản hồi, thiếu trường `name`, body rỗng, sai kiểu dữ liệu và JSON lỗi cú pháp.
+* **The AI output (raw):**
+  > Đã sinh bảng 7 test cases `TC-CAT-33` đến `TC-CAT-39` lưu tại `test-cases/api3-categories/04-ai-schema.md`.
