@@ -1,0 +1,17 @@
+{
+  "name": "eshop-sut",
+  "version": "1.0.0",
+  "description": "EShop SUT Performance Testing & Report Workspace",
+  "scripts": {
+    "toc": "node scripts/generate_toc.js",
+    "pdf": "node scripts/convert_to_pdf.js",
+    "export-pdf": "node scripts/convert_to_pdf.js"
+  },
+  "keywords": [
+    "performance-testing",
+    "eshop",
+    "jmeter"
+  ],
+  "author": "Nguyen Nhat Duy - 23120244",
+  "license": "ISC"
+}
