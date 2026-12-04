@@ -42,10 +42,10 @@ jobs:
       - name: Install Newman & HTML reporter
         run: npm install -g newman newman-reporter-htmlextra
 
-      - name: Run API tests with Newman (Commit 1 - All PASS suite)
+      - name: Run API tests with Newman (Commit 2 - Full 136-case suite exposing SUT bugs)
         run: |
           mkdir -p eshop-sut/reports/newman
-          newman run postman/EShop_CI_Pass.postman_collection.json \
+          newman run postman/EShop_HW06_23120244.postman_collection.json \
             -e postman/EShop_Local.postman_environment.json \
             -r "cli,htmlextra" \
             --reporter-htmlextra-export eshop-sut/reports/newman/ci-newman-report.html
