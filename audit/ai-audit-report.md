@@ -26,6 +26,8 @@
 | AI-10 | 2026-12-03 22:55 +07:00 | Antigravity AI Assistant (Gemini) | API 3 (`POST/PUT/DELETE /api/categories`) | Chuyển trạng thái & Vòng đời CRUD |
 | AI-11 | 2026-12-03 22:56 +07:00 | Antigravity AI Assistant (Gemini) | API 3 (`POST/PUT/DELETE /api/categories`) | Bảo mật (`SEC-01`–`SEC-07`) & RBAC (`FR-12`) |
 | AI-12 | 2026-12-03 23:06 +07:00 | Antigravity AI Assistant (Gemini) | API 3 (`POST/PUT/DELETE /api/categories`) | Schema Validation |
+| AI-13 | 2026-12-04 12:00 +07:00 | Antigravity AI Assistant (Gemini) | Toàn bộ 136 Test Cases | Đóng gói Postman Collection, Environment & Data-Driven CSV |
+| AI-14 | 2026-12-04 14:48 +07:00 | Antigravity AI Assistant (Gemini) | Báo cáo 2.4–2.5 & Excel | Tổng hợp kết quả Newman ra Excel & Bug Report Markdown |
 
 ---
 
@@ -126,3 +128,19 @@
   > Sinh 7 test cases (`TC-CAT-33` đến `TC-CAT-39`) kiểm tra Schema Validation cho `POST /api/categories`, `PUT /api/categories/:id`, `DELETE /api/categories/:id`: cấu trúc JSON phản hồi, thiếu trường `name`, body rỗng, sai kiểu dữ liệu và JSON lỗi cú pháp.
 * **The AI output (raw):**
   > Đã sinh bảng 7 test cases `TC-CAT-33` đến `TC-CAT-39` lưu tại `test-cases/api3-categories/04-ai-schema.md`.
+
+### Phiên AI-13 — Đóng gói Postman Collection, Environment & Data-Driven CSV
+* **Name of the AI tool:** Antigravity AI Assistant (Gemini)
+* **Date and time:** 2026-12-04 12:00 +07:00
+* **Your prompt:**
+  > Dựa trên 136 test cases đã kiểm duyệt và mở rộng, hãy tạo bộ Postman Environment (`EShop_Local`), 3 file Data-Driven CSV (`api1_register.csv`, `api2_cart.csv`, `api3_categories.csv`) và Postman Collection JSON (`EShop_HW06_23120244`, `EShop_DataDriven_23120244`) có sẵn Pre-request Script gắn header `X-Student-Id: 23120244`.
+* **The AI output (raw):**
+  > Đã sinh `postman/build_collection.js`, `postman/EShop_HW06_23120244.postman_collection.json`, `postman/EShop_Local.postman_environment.json`, `postman/EShop_DataDriven_Demo.postman_collection.json` và 3 file CSV trong `postman/data/`. Sinh viên đã trực tiếp import, chạy thử trên `localhost:3000`, phát hiện và phối hợp sửa 2 lỗi JS runtime (`TC-CART-38`, `TC-CAT-20-Step1`) để đạt `0` script errors.
+
+### Phiên AI-14 — Tổng hợp kết quả Newman ra Excel & Bug Report (2.4 – 2.5)
+* **Name of the AI tool:** Antigravity AI Assistant (Gemini)
+* **Date and time:** 2026-12-04 14:48 +07:00
+* **Your prompt:**
+  > Từ file kết quả chạy thực tế `newman-result.json`, hãy tạo script xuất bảng tính Excel (`HW06_M2_TestCases_Summary.xlsx`) gồm 4 sheet (Tổng hợp + 3 API) và tổng hợp các test case FAIL thành Bug Report kèm mẫu tạo GitHub Issues.
+* **The AI output (raw):**
+  > Đã tạo `scripts/build_excel_summary.py`, xuất `test-cases/HW06_M2_TestCases_Summary.xlsx` (`59 PASS / 77 FAIL`), viết Section 6 & 7 trong `eshop-sut/reports/sections/` và `bug-reports/github-issues-templates.md`.
