@@ -1,0 +1,59 @@
+name: EShop API Automated Tests (HW06-M2)
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  api-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install backend dependencies & seed SQLite database
+        working-directory: eshop-sut/backend
+        run: |
+          npm install
+          node database.js
+
+      - name: Start EShop backend server in background
+        working-directory: eshop-sut/backend
+        run: |
+          nohup node server.js > ../../backend.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -sf http://localhost:3000/api/categories > /dev/null; then
+              echo "Backend is ready on http://localhost:3000"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "Backend failed to start"
+          cat ../../backend.log
+          exit 1
+
+      - name: Install Newman & HTML reporter
+        run: npm install -g newman newman-reporter-htmlextra
+
+      - name: Run API tests with Newman (Commit 1 - All PASS suite)
+        run: |
+          mkdir -p eshop-sut/reports/newman
+          newman run postman/EShop_CI_Pass.postman_collection.json \
+            -e postman/EShop_Local.postman_environment.json \
+            -r "cli,htmlextra" \
+            --reporter-htmlextra-export eshop-sut/reports/newman/ci-newman-report.html
+
+      - name: Upload Newman HTML Report Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: newman-ci-report
+          path: eshop-sut/reports/newman/ci-newman-report.html
+          retention-days: 30
