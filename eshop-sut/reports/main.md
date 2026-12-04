@@ -5,3 +5,5 @@
 <!-- include: sections/03-api2-cart.md -->
 <!-- include: sections/04-api3-categories.md -->
 <!-- include: sections/05-tong-hop-va-ai-audit.md -->
+<!-- include: sections/06-thuc-thi-postman-newman.md -->
+<!-- include: sections/07-bao-cao-loi-va-github-issues.md -->

@@ -18,6 +18,15 @@
   - [4.3. Bước 3: Mở Rộng Kịch Bản Thủ Công (7 Test Cases Tự Thiết Kế)](#4-3-buoc-3-mo-rong-kich-ban-thu-cong-7-test-cases-tu-thiet-ke)
 - [**5. Tổng Hợp Kết Quả Thiết Kế & Phụ Lục AI Audit (2.1 – 2.3)**](#5-tong-hop-ket-qua-thiet-ke-phu-luc-ai-audit-2-1-2-3)
   - [5.1. Bảng Tổng Hợp Số Liệu Toàn Cục (API 1, API 2, API 3)](#5-1-bang-tong-hop-so-lieu-toan-cuc-api-1-api-2-api-3)
-  - [5.2. Phụ Lục Báo Cáo Kiểm Định AI (AI Audit Report — 12 Phiên Tương Tác)](#5-2-phu-luc-bao-cao-kiem-dinh-ai-ai-audit-report-12-phien-tuong-tac)
+  - [5.2. Phụ Lục Báo Cáo Kiểm Định AI (AI Audit Report — 14 Phiên Tương Tác)](#5-2-phu-luc-bao-cao-kiem-dinh-ai-ai-audit-report-14-phien-tuong-tac)
+- [**6. Thực Thi Tự Động Với Postman & Newman (Bước 2.4)**](#6-thuc-thi-tu-dong-voi-postman-newman-buoc-2-4)
+  - [6.1. Cấu Hình Môi Trường & Tính Năng Postman Đã Khai Thác](#6-1-cau-hinh-moi-truong-tinh-nang-postman-da-khai-thac)
+  - [6.2. Script Pre-request Bắt Buộc (`X-Student-Id`)](#6-2-script-pre-request-bat-buoc-x-student-id)
+  - [6.3. Kết Quả Thực Thi Thực Tế Trên `http://localhost:3000` (Newman Run)](#6-3-ket-qua-thuc-thi-thuc-te-tren-http-localhost-3000-newman-run)
+  - [6.4. Kết Quả Chạy Data-Driven CSV & Bằng Chứng Thực Thi](#6-4-ket-qua-chay-data-driven-csv-bang-chung-thuc-thi)
+- [**7. Báo Cáo Lỗi & GitHub Issues (Bước 2.5)**](#7-bao-cao-loi-github-issues-buoc-2-5)
+  - [7.1. Bảng Tổng Hợp 12 Lỗi Đã Phát Hiện](#7-1-bang-tong-hop-12-loi-da-phat-hien)
+  - [7.2. Mô Tả Chi Tiết Các Lỗi Nổi Bật (Steps to Reproduce & Bằng Chứng Thực Tế)](#7-2-mo-ta-chi-tiet-cac-loi-noi-bat-steps-to-reproduce-bang-chung-thuc-te)
+  - [7.3. Danh Sách GitHub Issues Đã Tạo Trên Repository](#7-3-danh-sach-github-issues-da-tao-tren-repository)
 
 <div style="page-break-after: always; break-after: page;"></div>
