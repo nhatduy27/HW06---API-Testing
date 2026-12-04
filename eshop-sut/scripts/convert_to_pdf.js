@@ -195,12 +195,14 @@ function convertMdToPdf(inputFile, outputFile) {
         border-top: 1px solid #e1e4e8;
         margin: 12px 0;
     }
-    table {
+    table:not(.cover-page-table) {
         width: 100%;
+        max-width: 100%;
+        table-layout: auto;
         border-collapse: collapse;
         margin-top: 6px;
         margin-bottom: 12px;
-        font-size: 11pt;
+        font-size: 9.5pt;
     }
     tr {
         page-break-inside: avoid;
@@ -213,24 +215,34 @@ function convertMdToPdf(inputFile, outputFile) {
         color: #111827;
         font-weight: 600;
         text-align: left;
-        padding: 5px 7px;
+        padding: 5px 6px;
         border: 1px solid #d1d5db;
+        word-break: normal;
+        overflow-wrap: normal;
     }
     td {
-        padding: 4px 7px;
+        padding: 4px 6px;
         border: 1px solid #e5e7eb;
         vertical-align: top;
+        overflow-wrap: break-word;
+        word-break: normal;
     }
     tbody tr:nth-child(even) {
         background-color: #f9fafb;
     }
     code {
         font-family: Consolas, "Courier New", monospace;
-        font-size: 10pt;
+        font-size: 9pt;
         background-color: #f1f5f9;
         padding: 1px 3px;
         border-radius: 3px;
         color: #0f172a;
+    }
+    td code, th code {
+        font-size: 8.5pt;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        word-break: normal;
     }
     * {
         scrollbar-width: none !important;
@@ -311,7 +323,7 @@ function convertMdToPdf(inputFile, outputFile) {
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<title>HW03 – GUI & Usability Testing Report</title>
+<title>HW06 – API Testing Report</title>
 <style>
 ${cssStyle}
 </style>

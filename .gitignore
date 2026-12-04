@@ -3,6 +3,8 @@ node_modules/
 
 # Build & temp report artifacts
 eshop-sut/reports/temp_merged.md
+eshop-sut/reports/temp_export.html
+eshop-sut/reports/temp_render_*.pdf
 *.log
 
 # OS & editor files
