@@ -1,0 +1,23 @@
+caseId,testTitle,technique,requestBody,expectedStatuses,checkSuccessSchema
+TC-CART-01,Them san pham hop le vao gio hang (dung key id),EP/BVA,"{""id"":1,""name"":""iPhone 15 Pro Max"",""price"":30000000,""quantity"":1}",200,true
+TC-CART-02,Them san pham voi quantity = 1 (bien duoi hop le),EP/BVA,"{""id"":1,""name"":""iPhone 15 Pro Max"",""price"":30000000,""quantity"":1}",200,true
+TC-CART-03,Them san pham voi quantity = 0 (ngoai bien duoi),EP/BVA,"{""id"":1,""name"":""iPhone 15 Pro Max"",""price"":30000000,""quantity"":0}",400,false
+TC-CART-04,Them san pham voi quantity = -1 (so am),EP/BVA,"{""id"":1,""name"":""iPhone 15 Pro Max"",""price"":30000000,""quantity"":-1}",400,false
+TC-CART-05,Them san pham voi quantity la so thap phan 1.5,EP/BVA,"{""id"":1,""name"":""iPhone 15 Pro Max"",""price"":30000000,""quantity"":1.5}",400,false
+TC-CART-06,Them san pham voi quantity qua lon 999999,EP/BVA,"{""id"":1,""name"":""iPhone 15 Pro Max"",""price"":30000000,""quantity"":999999}",400,false
+TC-CART-07,Them san pham voi price = 0,EP/BVA,"{""id"":2,""name"":""Samsung Galaxy S24 Ultra"",""price"":0,""quantity"":1}",400,false
+TC-CART-08,Them san pham voi price am (-100000),EP/BVA,"{""id"":2,""name"":""Samsung Galaxy S24 Ultra"",""price"":-100000,""quantity"":1}",400,false
+TC-CART-09,Them san pham voi id am (-5),EP/BVA,"{""id"":-5,""name"":""Invalid Product"",""price"":100000,""quantity"":1}",400,false
+TC-CART-10,Them san pham voi name rong,EP/BVA,"{""id"":1,""name"":"""",""price"":30000000,""quantity"":1}",400,false
+TC-CART-14,Them san pham voi price la chuoi 100000,EP/BVA,"{""id"":4,""name"":""Tai nghe AirPods Pro 2"",""price"":""100000"",""quantity"":1}",400,false
+TC-CART-27,SQL Injection qua truong name khi them gio hang,Security,"{""id"":1,""name"":""' OR 1=1--"",""price"":30000000,""quantity"":1}",200|400,false
+TC-CART-28,SQL Injection qua truong id (1 OR 1=1),Security,"{""id"":""1 OR 1=1"",""name"":""SP"",""price"":100000,""quantity"":1}",400,false
+TC-CART-29,Stored XSS qua truong name cua san pham,Security,"{""id"":1,""name"":""<script>alert(document.cookie)</script>"",""price"":30000000,""quantity"":1}",200|400,false
+TC-CART-33,Kiem tra Response Schema POST /api/cart,Schema,"{""id"":1,""name"":""iPhone 15 Pro Max"",""price"":30000000,""quantity"":1}",200,true
+TC-CART-34,Thieu truong id khi goi POST /api/cart,Schema,"{""name"":""iPhone 15 Pro Max"",""price"":30000000,""quantity"":1}",400,false
+TC-CART-35,Thieu truong quantity khi goi POST /api/cart,Schema,"{""id"":1,""name"":""iPhone 15 Pro Max"",""price"":30000000}",400,false
+TC-CART-36,Thieu truong price khi goi POST /api/cart,Schema,"{""id"":1,""name"":""iPhone 15 Pro Max"",""quantity"":1}",400,false
+TC-CART-37,Gui body rong {} cho POST /api/cart,Schema,"{}",400,false
+TC-CART-38,Sai kieu du lieu quantity la chuoi abc,Schema,"{""id"":1,""name"":""iPhone 15 Pro Max"",""price"":30000000,""quantity"":""abc""}",400,false
+TC-CART-EXT-01,Price Tampering gia mao price = 1 cho sp id = 1,Extend,"{""id"":1,""name"":""iPhone 15 Pro Max"",""price"":1,""quantity"":1}",400,false
+TC-CART-EXT-02,Them san pham id = 99999 khong ton tai trong DB,Extend,"{""id"":99999,""name"":""Ghost Product"",""price"":50000,""quantity"":1}",400|404,false

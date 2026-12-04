@@ -1,0 +1,16 @@
+caseId,testTitle,technique,requestBody,expectedStatuses,checkSuccessSchema
+TC-CAT-01,Tao danh muc moi hop le (dung key name + Admin JWT),EP/BVA,"{""name"":""Phu kien Gaming __TS__""}",200|201,true
+TC-CAT-02,Tao danh muc ten tieng Viet co dau UTF-8,EP/BVA,"{""name"":""Thiết bị đeo thông minh __TS__""}",200|201,true
+TC-CAT-03,Tao danh muc ten dai 1 ky tu (bien duoi),EP/BVA,"{""name"":""A""}",200|201,true
+TC-CAT-04,Tao danh muc ten rong,EP/BVA,"{""name"":""""}",400,false
+TC-CAT-05,Tao danh muc ten qua dai 256 ky tu,EP/BVA,"{""name"":""__REPEAT_256__""}",400,false
+TC-CAT-06,Tao danh muc trung ten seed Laptop,EP/BVA,"{""name"":""Laptop""}",400|409,false
+TC-CAT-21,Tao danh muc that bai voi {} khong sinh ban ghi rac,State,"{}",400,false
+TC-CAT-28,SQL Injection trong truong name cua POST /api/categories,Security,"{""name"":""Cat'); DROP TABLE categories;--""}",200|400,false
+TC-CAT-31,Stored XSS qua truong name cua POST /api/categories,Security,"{""name"":""<script>alert(1)</script>""}",200|400,false
+TC-CAT-32,Goi POST /api/categories bang Admin JWT hop le,Security,"{""name"":""AdminValid __TS__""}",200|201,true
+TC-CAT-33,Kiem tra Response Schema POST /api/categories,Schema,"{""name"":""Schema Cat __TS__""}",200|201,true
+TC-CAT-36,Thieu truong name khi goi POST /api/categories,Schema,"{""description"":""No name""}",400,false
+TC-CAT-38,Sai kieu du lieu name la so 12345,Schema,"{""name"":12345}",400,false
+TC-CAT-EXT-03,Tao danh muc ten chi gom toan khoang trang,Extend,"{""name"":""    ""}",400,false
+TC-CAT-EXT-05,Tao danh muc trung ten khac hoa thuong va khoang trang ( laptop ),Extend,"{""name"":"" laptop ""}",400|409,false

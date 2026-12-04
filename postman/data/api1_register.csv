@@ -1,0 +1,35 @@
+caseId,testTitle,technique,requestBody,expectedStatuses,checkSuccessSchema
+TC-REG-01,Dang ky thanh cong du lieu hop le chuan,EP/BVA,"{""name"":""Nguyen Van A"",""email"":""__UNIQUE_EMAIL__"",""password"":""Password123!""}",200,true
+TC-REG-02,Dang ky voi name dai 1 ky tu (bien duoi),EP/BVA,"{""name"":""A"",""email"":""__UNIQUE_EMAIL__"",""password"":""Password123!""}",200,true
+TC-REG-03,Dang ky voi name rong,EP/BVA,"{""name"":"""",""email"":""__UNIQUE_EMAIL__"",""password"":""Password123!""}",400,false
+TC-REG-04,Dang ky voi name dai 256 ky tu (vuot bien),EP/BVA,"{""name"":""__REPEAT_256__"",""email"":""__UNIQUE_EMAIL__"",""password"":""Password123!""}",400,false
+TC-REG-05,Dang ky voi email thieu ky tu @,EP/BVA,"{""name"":""User B"",""email"":""userbeshop.com"",""password"":""Password123!""}",400,false
+TC-REG-06,Dang ky voi email thieu TLD (userc@localhost),EP/BVA,"{""name"":""User C"",""email"":""userc@localhost"",""password"":""Password123!""}",400,false
+TC-REG-07,Dang ky voi email rong,EP/BVA,"{""name"":""User D"",""email"":"""",""password"":""Password123!""}",400,false
+TC-REG-08,Dang ky voi email chua khoang trang,EP/BVA,"{""name"":""User E"",""email"":""user e@eshop.com"",""password"":""Password123!""}",400,false
+TC-REG-09,Dang ky voi password 7 ky tu (duoi bien 8),EP/BVA,"{""name"":""User F"",""email"":""__UNIQUE_EMAIL__"",""password"":""Pass12!""}",400,false
+TC-REG-10,Dang ky voi password dung 8 ky tu (tai bien),EP/BVA,"{""name"":""User G"",""email"":""__UNIQUE_EMAIL__"",""password"":""Passw0r!""}",200,true
+TC-REG-11,Dang ky voi password chi gom chu thuong (abcdefgh),EP/BVA,"{""name"":""User H"",""email"":""__UNIQUE_EMAIL__"",""password"":""abcdefgh""}",400,false
+TC-REG-12,Dang ky voi password thieu chu hoa,EP/BVA,"{""name"":""User I"",""email"":""__UNIQUE_EMAIL__"",""password"":""password123!""}",400,false
+TC-REG-13,Dang ky voi password thieu chu so (dung whitelist @$!),EP/BVA,"{""name"":""User J"",""email"":""__UNIQUE_EMAIL__"",""password"":""Password!@$""}",400,false
+TC-REG-14,Dang ky voi password thieu ky tu dac biet,EP/BVA,"{""name"":""User K"",""email"":""__UNIQUE_EMAIL__"",""password"":""Password123""}",400,false
+TC-REG-15,Dang ky co them extra field confirmPassword khong khop,EP/BVA,"{""name"":""User L"",""email"":""__UNIQUE_EMAIL__"",""password"":""Password123!"",""confirmPassword"":""Password456!""}",200|400,false
+TC-REG-16,Dang ky moi chuyen trang thai Unregistered -> Registered,State,"{""name"":""State User"",""email"":""__UNIQUE_EMAIL__"",""password"":""Password123!""}",200,true
+TC-REG-17,Dang ky trung email seed test@eshop.com,State,"{""name"":""Dup User"",""email"":""test@eshop.com"",""password"":""Password123!""}",400|409,false
+TC-REG-20,Dang ky trung email Admin seed admin@eshop.com,State,"{""name"":""Dup Admin"",""email"":""admin@eshop.com"",""password"":""Password123!""}",400|409,false
+TC-REG-22,SQL Injection trong truong email,Security,"{""name"":""SQLi"",""email"":""' OR 1=1--@eshop.com"",""password"":""Password123!""}",400,false
+TC-REG-23,SQL Injection trong truong name (DROP TABLE),Security,"{""name"":""a'); DROP TABLE users;--"",""email"":""__UNIQUE_EMAIL__"",""password"":""Password123!""}",200|400,false
+TC-REG-24,Stored XSS <script> trong truong name,Security,"{""name"":""<script>alert('XSS')</script>"",""email"":""__UNIQUE_EMAIL__"",""password"":""Password123!""}",200|400,false
+TC-REG-26,Payload name cuc lon 10000 ky tu (DoS),Security,"{""name"":""__REPEAT_10000__"",""email"":""__UNIQUE_EMAIL__"",""password"":""Password123!""}",400|413,false
+TC-REG-27,Dang ky khong can Authorization header (public endpoint),Security,"{""name"":""Public User"",""email"":""__UNIQUE_EMAIL__"",""password"":""Password123!""}",200,true
+TC-REG-28,SQL Injection trong truong password,Security,"{""name"":""SQLi Pw"",""email"":""__UNIQUE_EMAIL__"",""password"":""' OR '1'='1!A1""}",200|400,false
+TC-REG-29,Stored XSS <img onerror> trong truong name,Security,"{""name"":""<img src=x onerror=alert(1)>"",""email"":""__UNIQUE_EMAIL__"",""password"":""Password123!""}",200|400,false
+TC-REG-32,Kiem tra Response Schema POST /api/register,Schema,"{""name"":""Schema User"",""email"":""__UNIQUE_EMAIL__"",""password"":""Password123!""}",200,true
+TC-REG-33,Thieu truong email trong body JSON,Schema,"{""name"":""No Email"",""password"":""Password123!""}",400,false
+TC-REG-34,Thieu truong password trong body JSON,Schema,"{""name"":""No Pass"",""email"":""__UNIQUE_EMAIL__""}",400,false
+TC-REG-35,Thieu truong name trong body JSON,Schema,"{""email"":""__UNIQUE_EMAIL__"",""password"":""Password123!""}",400,false
+TC-REG-36,Gui body JSON rong {},Schema,"{}",400,false
+TC-REG-37,Sai kieu du lieu name va password la number,Schema,"{""name"":12345,""email"":""__UNIQUE_EMAIL__"",""password"":12345678}",400,false
+TC-REG-EXT-02,Trung email khong phan biet hoa thuong TEST@ESHOP.COM,Extend,"{""name"":""Upper Email"",""email"":""TEST@ESHOP.COM"",""password"":""Password123!""}",400|409,false
+TC-REG-EXT-04,Password dung ky tu # ngoai whitelist @$!%*?&,Extend,"{""name"":""Hash Char"",""email"":""__UNIQUE_EMAIL__"",""password"":""Password123#""}",400,false
+TC-REG-EXT-05,Name chi gom toan khoang trang,Extend,"{""name"":""     "",""email"":""__UNIQUE_EMAIL__"",""password"":""Password123!""}",400,false
